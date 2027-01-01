@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+testlog.txt
+.streamlit/secrets.toml
+fpl_squad.json
+final_testlog.txt
+*.log
+.env

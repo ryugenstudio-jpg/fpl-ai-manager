@@ -1,0 +1,43 @@
+FPL AI MANAGER V1.7 FINAL EDITION
+Laporan pengujian — 1 Januari 2027
+
+BASIS
+Dibangun dengan mempertahankan dan memperluas kode V1.6 yang telah diuji pengguna.
+Lingkungan pengujian: Linux, Python 3.12.16, Streamlit 1.69.0,
+pandas 2.2.3, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0,
+threadpoolctl 3.6.0. Target launcher Windows: Python 3.13.
+
+PENGUJIAN OTOMATIS
+Perintah: python -m unittest discover -s tests -v
+Hasil: 36/36 lulus, 35.005 detik.
+Termasuk 5 Streamlit AppTest dan 31 unit test: engine lama, intelligence,
+validasi model dan backtesting, optimasi squad, transfer dan chip, risiko,
+cache per sesi, validitas konteks keputusan, lapangan Starting XI, dan backup.
+
+DATA FPL LIVE (smoke test)
+Snapshot pengujian: 695 pemain, 380 fixture, horizon GW19–23.
+Squad valid: 15 pemain, biaya £99.7m, XI 3-4-3, 4 cadangan,
+proyeksi XI+captain 79.75 poin (estimasi, bukan hasil nyata).
+AI Decision Center: 5 pilihan teratas dan 5 differential.
+
+BROWSER
+Chromium/Playwright: desktop 1440 x 1000 dan simulasi mobile 390 x 844.
+Mode demo, navigasi Dashboard -> Squad builder -> Starting XI.
+Terbentuk 11 kartu XI dan 4 kartu cadangan; lebar lapangan 361.2px di
+viewport 390px; tidak ada overflow horizontal halaman atau pageerror.
+Tabel interaktif tetap dapat digulir secara internal.
+
+PERFORMA
+Uji mikro engine demo: komputasi awal 57.67ms; 50 akses cache berikutnya
+rata-rata 0.0003ms (50 hit, 1 miss). Ini BUKAN waktu muat seluruh dashboard.
+Cache disimpan per sesi browser, dibatasi, dan direset saat refresh berhasil.
+Kegagalan pengambilan history tidak disimpan sebagai hasil yang valid.
+
+BATAS PENGUJIAN
+- Launcher .bat dan compatibility target Python 3.13 Windows belum
+  diuji langsung pada Windows/Python 3.13 dalam lingkungan ini.
+- Mobile adalah simulasi browser, bukan pengujian pada perangkat fisik.
+- Streamlit Community Cloud belum dideploy; panduan ada di DEPLOYMENT.md.
+- Prediksi ML tidak menjamin poin masa depan. Model hanya digunakan bila
+  memenuhi gate evaluasi; jika tidak, aplikasi menggunakan heuristik.
+- API FPL dan resource/kuota hosting gratis dapat berubah.
